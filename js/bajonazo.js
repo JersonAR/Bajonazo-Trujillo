@@ -60,7 +60,7 @@ function pintaAlitas() {
   $('[data-medidor]').style.setProperty('--c', COLOR[tam]); nombre.textContent = a.nombre; $('[data-precio]').textContent = soles(a.precio); $('[data-alas]').textContent = `${a.alas} alas, ${lim}`;
   r.value = tam; r.setAttribute('aria-valuetext', `${a.nombre}: ${a.alas} alas, ${soles(a.precio)}, ${lim}`);
   $$('[data-nivel]').forEach((b, i) => b.setAttribute('aria-pressed', i === tam)); titula(); pila();
-  $$('.sab input').forEach(i => i.checked = sab.includes(i.value));
+  $$('.sab input').forEach(i => i.parentNode.classList.toggle('si', i.checked = sab.includes(i.value)));
   $('[data-cuenta]').textContent = `${sab.length} de ${a.max_sabores}`;
   $('[data-sabores]').classList.toggle('lleno', sab.length >= a.max_sabores && a.max_sabores > 1);
   $('[data-resumen]').textContent = sab.length ? `${a.nombre}, ${a.alas} alas: ${sab.map(nomSab).join(', ')}.` : `${a.nombre}, ${a.alas} alas. Elige al menos un sabor.`;
@@ -90,7 +90,7 @@ let lineas = [], nueva = null;
 const alDia = l => {
   if (!l || !Number.isInteger(l.cant) || l.cant < 1) return null;
   const id = String(l.id), m = id.match(/^a(\d):(.+)$/);
-  if (!m) return Object.hasOwn(PROD, id) ? { id, ...PROD[id], cant: l.cant } : null;
+  if (!m) return Object.prototype.hasOwnProperty.call(PROD, id) ? { id, ...PROD[id], cant: l.cant } : null;
   const a = C.alitas[m[1]], ids = m[2].split(',');
   if (!a || ids.length > a.max_sabores || !ids.every(x => C.sabores.some(s => s.id === x))) return null;
   return { id, nombre: `${a.nombre} (${a.alas} alas)`, precio: a.precio, det: ids.map(nomSab).join(', '), cant: l.cant };
@@ -173,7 +173,7 @@ $('[data-nueva]').addEventListener('click', () => { otra(); vacia(); cierra(); }
 /* ---------- fecha, avisos, vendedor ---------- */
 const hoy = new Date(), tz = { timeZone: 'America/Lima' };
 $('[data-fecha]').textContent = hoy.toLocaleDateString('es-PE', { ...tz, day: '2-digit', month: '2-digit', year: 'numeric' });
-const iso = hoy.toLocaleDateString('en-CA', tz), av = B.avisos.find(a => iso >= a.desde && iso <= a.hasta);
+const iso = hoy.toLocaleDateString('sv-SE', tz), av = B.avisos.find(a => iso >= a.desde && iso <= a.hasta);
 if (av) { $('[data-franja]').textContent = av.texto; $('[data-franja]').hidden = false; }
 const v = B.vendedor;
 if (v.mostrar) {
