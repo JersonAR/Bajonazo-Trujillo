@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="es-PE">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Bajonazo · ¿De qué tamaño es tu bajonazo? | Alitas en Trujillo</title>
+<meta name="description" content="De 6 a 50 alitas en 15 sabores, salchipapas y maracutuna en Trujillo. Mira la carta con precios, arma tu pedido y envíalo por WhatsApp a tu sede.">
+<meta name="theme-color" content="#0e0d0c">
+<meta name="format-detection" content="telephone=no,address=no,date=no">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_PE">
+<meta property="og:title" content="¿De qué tamaño es tu bajonazo?">
+<meta property="og:description" content="Arma tu pedido y envíalo por WhatsApp. Tres sedes en Trujillo.">
+<meta property="og:image" content="https://bajonazotrujillo.roxanjer.com/img/og.jpg">
+<meta property="og:url" content="https://bajonazotrujillo.roxanjer.com/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://bajonazotrujillo.roxanjer.com/">
+<link rel="icon" type="image/png" href="img/favicon.png">
+<link rel="apple-touch-icon" href="img/icono-180.png">
+<link rel="preload" as="image" href="img/mesa.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;900&family=Protest+Revolution&family=Sometype+Mono:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="css/bajonazo.css?v=1">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Restaurant", "name": "Bajonazo", "url": "https://bajonazotrujillo.roxanjer.com/", "image": "https://bajonazotrujillo.roxanjer.com/img/og.jpg", "servesCuisine": ["Alitas", "Salchipapas"], "sameAs": ["https://www.instagram.com/bajonazotrujillo/", "https://www.tiktok.com/@bajonazotrujillo", "https://www.facebook.com/bajonazotrujillo"], "address": {"@type": "PostalAddress", "streetAddress": "Av. Juan Pablo II 705", "addressLocality": "Trujillo", "addressRegion": "La Libertad", "addressCountry": "PE"}}</script>
+</head>
+<body>
+<a class="saltar" href="#alitas">Saltar a la carta</a>
+<p class="franja" data-franja hidden></p>
+
+<header class="riel">
+  <a href="#inicio" class="riel-logo"><img src="img/logo.webp" width="640" height="472" alt="Bajonazo"></a>
+  <nav aria-label="Secciones"><a href="#alitas">Alitas</a><a href="#salchipapas">Salchipapas</a><a href="#bebidas">Bebidas</a><a href="#sedes">Sedes</a></nav>
+</header>
+
+<main>
+<section class="hero" id="inicio">
+  <img class="hero-foto" src="img/mesa.webp" width="1080" height="1350" fetchpriority="high" alt="Mesa de Bajonazo: plato negro con alitas de cuatro sabores, una canasta de salchipapa, papas fritas y una jarra de refresco rojo">
+  <div class="barra-metal" aria-hidden="true"></div>
+  <div class="colgada">
+    <div class="papel">
+      <p class="mono cab">Bajonazo Trujillo</p>
+      <h1><span>¿De qué tamaño es tu</span> <b>bajonazo?</b></h1>
+      <p class="mono pie-c">De 6 a 50 alitas en 15 sabores</p>
+      <a class="boton" href="#alitas">Medir mi bajonazo</a>
+    </div>
+  </div>
+</section>
+
+<div class="cocina">
+  <div class="carta">
+    <section id="alitas" class="alitas" aria-labelledby="t-alitas">
+      <div class="medidor" data-medidor>
+        <h2 id="t-alitas">Tu tamaño es</h2>
+        <p class="nombre" data-nombre></p>
+        <p class="datos"><b data-precio></b><span data-alas></span></p>
+        <div class="ruma" data-ruma aria-hidden="true"></div>
+        <div class="control">
+          <label for="hambre">Desliza según tu hambre</label>
+          <input id="hambre" type="range" min="0" max="5" step="1" value="0" data-hambre>
+          <div class="marcas" data-marcas></div>
+        </div>
+      </div>
+      <fieldset class="sabores"><legend>¿Qué sabores? <span class="cuenta" data-cuenta aria-live="polite"></span></legend><div data-sabores></div></fieldset>
+      <div class="sale"><p data-resumen></p><button class="boton" type="button" data-sale>Anotar</button></div>
+    </section>
+
+    <section id="salchipapas" class="hoja" aria-labelledby="t-salchi">
+      <div class="hoja-cab"><h2 id="t-salchi">Salchipapas</h2><img src="img/salchipapa.webp" width="500" height="205" loading="lazy" alt="Salchipapa servida en canasta de mimbre con papel de Bajonazo"></div>
+      <ul class="lista" data-lista="salchipapas"></ul>
+      <h3>¿Alitas con arroz?</h3>
+      <ul class="lista" data-lista="platos"></ul>
+    </section>
+
+    <section id="bebidas" class="bebidas" aria-labelledby="t-bebidas">
+      <h2 id="t-bebidas">Bebidas</h2>
+      <div class="especiales"><img src="img/jarra.webp" width="360" height="685" loading="lazy" alt="Jarra de refresco rojo con una rodaja de limón"><div><h3>De la casa</h3><ul class="lista" data-lista="especiales"></ul></div></div>
+      <div class="dos">
+        <div><h3>Gaseosas y agua</h3><ul class="lista" data-lista="gaseosas,agua"></ul></div>
+        <div><h3>Cervezas</h3><ul class="lista" data-lista="cervezas"></ul><p class="legal">Tomar bebidas alcohólicas en exceso es dañino. Venta solo a mayores de 18 años.</p></div>
+      </div>
+    </section>
+  </div>
+
+  <aside class="comanda" data-comanda aria-labelledby="t-comanda" tabindex="-1">
+    <div class="barra-metal" aria-hidden="true"></div>
+    <div class="ticket" data-ticket>
+      <button class="cerrar" type="button" data-cerrar>Cerrar</button>
+      <img src="img/logo-tinta.webp" width="640" height="472" alt="">
+      <h2 id="t-comanda">Tu pedido</h2>
+      <p class="fecha" data-fecha></p>
+      <p class="vacia" data-vacia>Aún no hay nada anotado.<br>Elige tus alitas y se imprimen aquí.</p>
+      <ul class="lineas" data-lineas></ul>
+      <form data-form novalidate hidden>
+        <p class="total"><span>Total</span><b data-total></b></p>
+        <fieldset data-sedes-form><legend>Sede</legend></fieldset>
+        <fieldset class="modo"><legend>Entrega</legend>
+          <label><input type="radio" name="modo" value="Recojo en la sede" checked><span>Lo recojo</span></label>
+          <label><input type="radio" name="modo" value="Delivery"><span>Delivery</span></label>
+        </fieldset>
+        <label class="campo">Nombre<input name="nombre" autocomplete="name"></label>
+        <label class="campo" data-dir hidden>Dirección y referencia<input name="dir" autocomplete="street-address"></label>
+        <label class="campo">Nota (opcional)<input name="nota" placeholder="Ej.: más BBQ que teriyaki"></label>
+        <p class="error" data-error role="alert"></p>
+        <button class="boton" type="submit">Enviar por WhatsApp</button>
+        <p class="mini">Se abre WhatsApp con todo escrito. La sede te confirma el total, la espera y el costo del delivery.</p>
+        <button class="vaciar" type="button" data-vaciar>Borrar pedido</button>
+      </form>
+      <div class="salio" data-salio hidden>
+        <p><b>Abrimos WhatsApp con tu pedido escrito.</b> Envíalo ahí y espera la confirmación.</p>
+        <a class="boton" data-reabrir target="_blank" rel="noopener">Abrir WhatsApp otra vez</a>
+        <button class="vaciar" type="button" data-nueva>Empezar otro pedido</button>
+      </div>
+    </div>
+  </aside>
+</div>
+
+<section class="sedes" id="sedes" aria-labelledby="t-sedes">
+  <div class="sedes-fotos">
+    <img src="img/fachada.webp" width="722" height="1360" loading="lazy" alt="Local de Bajonazo en Jardines del Golf de noche, con tres niveles y terraza con luces">
+  </div>
+  <div class="sedes-texto">
+    <h2 id="t-sedes">Tres sedes en Trujillo</h2>
+    <p class="hasta">Atendemos hasta las 11 p. m.</p>
+    <ul data-sedes></ul>
+    <p class="pronto"><b>La Esperanza</b> Muy pronto</p>
+  </div>
+</section>
+</main>
+
+<footer>
+  <img src="img/logo-tinta.webp" width="640" height="472" loading="lazy" alt="Bajonazo">
+  <p class="redes"><a href="https://www.instagram.com/bajonazotrujillo/" target="_blank" rel="noopener">Instagram</a><a href="https://www.tiktok.com/@bajonazotrujillo" target="_blank" rel="noopener">TikTok</a><a href="https://www.facebook.com/bajonazotrujillo" target="_blank" rel="noopener">Facebook</a></p>
+  <p class="credito" data-vendedor hidden>Web hecha por Jerson. <a data-dueno href="#" target="_blank" rel="noopener">Soy el dueño, quiero esta web</a></p>
+</footer>
+
+<a class="dueno" data-dueno data-dueno-flota href="#" target="_blank" rel="noopener" hidden>
+  <span class="dueno-wa" aria-hidden="true"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.6 0-3.1-.4-4.4-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4.1-.2 0-.3 0-.5l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.2.3-.9.9-.9 2.2s1 2.6 1.1 2.7c.1.2 1.9 3 4.7 4.2 1.8.8 2.5.8 3.4.7.5-.1 1.5-.6 1.8-1.2.2-.6.2-1.1.1-1.2l-.4-.2Z"/></svg></span>
+  <span class="dueno-txt"><small>¿Eres el dueño?</small><b>Soy el dueño, quiero esta web</b></span>
+</a>
+<div class="fondo" data-fondo hidden></div>
+<button class="asoma" type="button" data-asoma hidden><span data-asoma-txt></span><b data-total></b></button>
+<p class="oculto" data-aviso role="status"></p>
+<noscript><p style="padding:2rem;background:#fff;color:#000">Para ver la carta y pedir, activa JavaScript.</p></noscript>
+<script src="js/config.js"></script><script src="js/carta.js"></script><script src="js/bajonazo.js?v=1"></script>
+</body>
+</html>
