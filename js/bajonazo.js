@@ -16,7 +16,7 @@ $$('[data-lista]').forEach(ul => {
     const b = p.jarra
       ? `<div class="par">${boton(alta(id + '-jarra', p.nombre + ' (jarra)', p.jarra), 'Jarra ' + soles(p.jarra))}${boton(alta(id + '-vaso', p.nombre + ' (vaso)', p.vaso), 'Vaso ' + soles(p.vaso))}</div>`
       : boton(alta(id, p.nombre, p.precio), soles(p.precio));
-    return `<li${ul.dataset.lista === 'salchipapas' ? ` style="--t:${((p.precio - 14.9) / 10).toFixed(2)}"` : ''}><div><strong>${esc(p.nombre)}</strong>${p.nuevo ? '<em>Nuevo</em>' : ''}</div>${p.descripcion ? `<p>${esc(p.descripcion)}</p>` : ''}${b}</li>`;
+    return `<li><div><strong>${esc(p.nombre)}</strong>${p.nuevo ? '<em>Nuevo</em>' : ''}</div>${p.descripcion ? `<p>${esc(p.descripcion)}</p>` : ''}${b}</li>`;
   }).join('');
 });
 

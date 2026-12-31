@@ -59,7 +59,6 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:44px;heigh
 input[type=range]::-moz-range-thumb{width:34px;height:34px;border-radius:50%;background:var(--tinta);border:5px solid var(--papel);box-shadow:0 0 0 3px var(--tinta)}
 .marcas{display:flex;justify-content:space-between}.marcas button{width:44px;min-height:44px;border:0;padding:0;background:none;font:700 1.35rem/1 var(--tit)}
 .marcas [aria-pressed=true]{font-weight:900;font-size:2rem;color:var(--rojo2)}
-.lista strong{font-size:calc(1.55rem + var(--t,0)*1.1rem)!important}
 .sabores{margin-top:2.6rem}.cuenta{color:var(--ama);white-space:nowrap}
 .sabores>div{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:.4rem;margin-top:1rem}
 .sab{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:.5rem;padding:.7rem .3rem .6rem;text-align:center;font-size:.86rem;line-height:1.2;cursor:pointer;min-height:128px}
@@ -165,7 +164,7 @@ footer img{width:190px;margin:0 auto 1rem}.redes{display:flex;justify-content:ce
 }
 @media (prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 .lista li{grid-template-columns:minmax(0,1fr) auto}.especiales .lista li{grid-template-columns:minmax(0,1fr)}
-@media (max-width:374px){h1{font-size:11.4vw}h1 b{font-size:14.6vw}.colgada{width:80vw}.lista strong{font-size:calc(1.45rem + var(--t,0)*.75rem)!important}.riel nav{gap:.6rem}.riel nav a{font-size:.95rem}.especiales{grid-template-columns:76px 1fr;gap:.9rem}.par .mas{min-width:0}}
+@media (max-width:374px){h1{font-size:11.4vw}h1 b{font-size:14.6vw}.colgada{width:80vw}.lista strong{font-size:1.45rem}.riel nav{gap:.6rem}.riel nav a{font-size:.95rem}.especiales{grid-template-columns:76px 1fr;gap:.9rem}.par .mas{min-width:0}}
 
 /* Botón "Soy el dueño, quiero esta web": mismo de Frost, Yumbo, Frutale, Chi y Comboy */
 .dueno{position:fixed;z-index:25;left:max(14px,env(safe-area-inset-left));bottom:calc(env(safe-area-inset-bottom,0px) + 16px);display:flex;align-items:center;gap:10px;padding:7px 16px 7px 7px;border-radius:99px;background:#fff;color:#12301f;text-decoration:none;font-family:system-ui,"Segoe UI",Roboto,Arial,sans-serif;box-shadow:0 12px 28px -10px #000a,0 0 0 2px #25d36673;transition:transform .3s,bottom .3s,box-shadow .2s}
