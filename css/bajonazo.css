@@ -185,3 +185,7 @@ footer img{width:190px;margin:0 auto 1rem}.redes{display:flex;justify-content:ce
 .dueno.aparta{transform:translateY(260%);visibility:hidden;transition:transform .3s,visibility 0s .3s}
 @media (max-width:430px){.dueno-txt b{font-size:.77rem}}
 @media (max-width:374px){.dueno-txt small{display:none}.dueno-txt b{max-width:7.2rem}}
+/* Sin el destello celeste de Android al tocar; el botón se oscurece un poco */
+html{-webkit-tap-highlight-color:transparent}
+button:active,.boton:active,.sab:active{filter:brightness(.88)}
+[data-comanda]:focus{outline:0}
