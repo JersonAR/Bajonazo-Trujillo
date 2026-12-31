@@ -84,9 +84,18 @@ $('[data-sale]').addEventListener('click', () => {
   sab = []; pintaAlitas();
 });
 
-/* ---------- comanda ---------- */
+/* ---------- pedido ---------- */
 let lineas = [], nueva = null;
-try { lineas = (JSON.parse(localStorage.getItem(LL)) || []).filter(l => l && l.id && l.cant > 0 && l.precio > 0); } catch {}
+// Un pedido guardado vuelve con los nombres y precios de la carta actual; lo que ya no existe se quita.
+const alDia = l => {
+  if (!l || !Number.isInteger(l.cant) || l.cant < 1) return null;
+  const id = String(l.id), m = id.match(/^a(\d):(.+)$/);
+  if (!m) return Object.hasOwn(PROD, id) ? { id, ...PROD[id], cant: l.cant } : null;
+  const a = C.alitas[m[1]], ids = m[2].split(',');
+  if (!a || ids.length > a.max_sabores || !ids.every(x => C.sabores.some(s => s.id === x))) return null;
+  return { id, nombre: `${a.nombre} (${a.alas} alas)`, precio: a.precio, det: ids.map(nomSab).join(', '), cant: l.cant };
+};
+try { lineas = JSON.parse(localStorage.getItem(LL)).map(alDia).filter(Boolean); } catch {}
 const total = () => lineas.reduce((t, l) => t + l.precio * l.cant, 0);
 function suma(p) {
   const l = lineas.find(x => x.id === p.id);
@@ -171,7 +180,7 @@ if (v.mostrar) {
   const u = `https://wa.me/${v.whatsapp}?text=${encodeURIComponent(`Hola ${v.nombre} 👋 Soy el dueño de Bajonazo y vi la web que hiciste${v.webUrl ? ': ' + v.webUrl : ''}. Quiero acceder al plan de la web por ${v.plan}.`)}`;
   $$('[data-dueno]').forEach(a => a.href = u); $('[data-vendedor]').hidden = false;
   const d = $('[data-dueno-flota]'), zonas = $$('.control,.sale'), visto = new Map(); d.hidden = false;
-  // En celular se aparta cuando quedaría encima del control de tamaño o del botón de anotar.
+  // Se aparta cuando quedaría encima del control de tamaño o del botón de anotar.
   const ojo = new IntersectionObserver(l => { l.forEach(x => visto.set(x.target, x.isIntersecting)); d.classList.toggle('aparta', [...visto.values()].some(Boolean)); }, { rootMargin: '-80% 0px 0px 0px' });
   zonas.forEach(x => ojo.observe(x));
 }

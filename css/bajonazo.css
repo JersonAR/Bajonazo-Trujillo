@@ -176,3 +176,12 @@ footer img{width:190px;margin:0 auto 1rem}.redes{display:flex;justify-content:ce
 
 /* Barra del pedido: amarilla para distinguirse de las secciones de papel */
 .asoma{background:var(--ama)!important}
+
+/* Zonas de toque de 44 px como mínimo */
+.riel nav a{min-width:44px;text-align:center}.cant button{min-width:44px;min-height:44px}
+@media (max-width:430px){.riel nav{gap:.45rem}}
+@media (max-width:374px){.riel nav{gap:.2rem}}
+/* "Soy el dueño": no tapa el control de tamaño en escritorio ni los precios en celulares angostos */
+.dueno.aparta{transform:translateY(260%);visibility:hidden;transition:transform .3s,visibility 0s .3s}
+@media (max-width:430px){.dueno-txt b{font-size:.77rem}}
+@media (max-width:374px){.dueno-txt small{display:none}.dueno-txt b{max-width:7.2rem}}
